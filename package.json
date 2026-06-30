@@ -1,0 +1,14 @@
+{
+  "name": "groceries",
+  "version": "1.0.0",
+  "description": "Shared Hebrew shopping list app for families.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: groceries
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: "npm start"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ACCESS_CODE
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

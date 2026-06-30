@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Groceries</title>
+    <meta name="theme-color" content="#fff8d8" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Shared list</p>
+          <h1>Groceries</h1>
+        </div>
+        <div class="status" id="status">Connecting...</div>
+      </section>
+
+      <section class="login-panel" id="loginPanel">
+        <p class="welcome" id="welcomeText">Hello Belal and Samah</p>
+        <h2>Enter the list</h2>
+        <form id="loginForm" class="login-form">
+          <label>
+            Who is entering?
+            <input id="visitorInput" name="visitor" autocomplete="name" placeholder="Belal / Samah" />
+          </label>
+          <label>
+            Access code
+            <input id="codeInput" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="1234" required />
+          </label>
+          <button type="submit">Enter</button>
+        </form>
+      </section>
+
+      <section class="workspace is-hidden" id="workspace">
+        <p class="workspace-welcome" id="workspaceWelcome">Hello Belal and Samah</p>
+        <form class="add-form" id="addForm">
+          <label class="item-field">
+            What to buy?
+            <input id="nameInput" name="name" placeholder="Milk, tomatoes, diapers..." required />
+          </label>
+          <label>
+            Store
+            <input id="storeInput" name="store" placeholder="Supermarket, pharmacy, market..." />
+          </label>
+          <label>
+            Quantity
+            <input id="quantityInput" name="quantity" placeholder="1" />
+          </label>
+          <label>
+            Added by
+            <input id="addedByInput" name="addedBy" placeholder="Me" />
+          </label>
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="tools">
+          <label>
+            Search
+            <input id="searchInput" placeholder="Search item or store" />
+          </label>
+          <label>
+            Filter by store
+            <select id="storeFilter">
+              <option value="">All stores</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="list-panel">
+          <div class="list-header">
+            <div class="basket-title">
+              <span class="basket-mark" aria-hidden="true"></span>
+              <h2>Still needed</h2>
+            </div>
+            <span id="counter">0 items</span>
+          </div>
+          <div class="empty-state" id="emptyState">The list is empty for now</div>
+          <div class="basket-body">
+            <ul class="shopping-list" id="shoppingList"></ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="itemTemplate">
+      <li class="shopping-item">
+        <div class="item-main">
+          <strong></strong>
+          <span></span>
+        </div>
+        <div class="item-meta"></div>
+        <button type="button">Bought</button>
+      </li>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
