@@ -6,6 +6,8 @@ const welcomeText = document.querySelector("#welcomeText");
 const workspaceWelcome = document.querySelector("#workspaceWelcome");
 const workspace = document.querySelector("#workspace");
 const addForm = document.querySelector("#addForm");
+const storeInput = document.querySelector("#storeInput");
+const addedByInput = document.querySelector("#addedByInput");
 const shoppingList = document.querySelector("#shoppingList");
 const itemTemplate = document.querySelector("#itemTemplate");
 const emptyState = document.querySelector("#emptyState");
@@ -13,6 +15,7 @@ const counter = document.querySelector("#counter");
 const status = document.querySelector("#status");
 const searchInput = document.querySelector("#searchInput");
 const storeFilter = document.querySelector("#storeFilter");
+const quickStoreButtons = document.querySelectorAll(".store-chip");
 
 let code = new URLSearchParams(location.search).get("code") || localStorage.getItem("shoppingCode") || "";
 let visitorName = localStorage.getItem("visitorName") || "";
@@ -56,11 +59,22 @@ addForm.addEventListener("submit", async (event) => {
     body: JSON.stringify(payload)
   });
   addForm.reset();
+  addedByInput.value = visitorName || "";
+  updateSelectedStoreChip();
   document.querySelector("#nameInput").focus();
 });
 
 searchInput.addEventListener("input", render);
 storeFilter.addEventListener("change", render);
+storeInput.addEventListener("input", updateSelectedStoreChip);
+
+quickStoreButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    storeInput.value = button.dataset.store;
+    updateSelectedStoreChip();
+    document.querySelector("#quantityInput").focus();
+  });
+});
 
 async function start() {
   try {
@@ -83,6 +97,7 @@ function updateWelcome() {
   const text = visitorName ? `Hello ${visitorName}` : "Hello Belal and Samah";
   welcomeText.textContent = text;
   workspaceWelcome.textContent = text;
+  if (!addedByInput.value.trim()) addedByInput.value = visitorName;
 }
 
 async function api(path, options = {}) {
@@ -150,12 +165,45 @@ function render() {
 
   for (const item of visibleItems) {
     const node = itemTemplate.content.firstElementChild.cloneNode(true);
+    node.dataset.storeTone = getStoreTone(item.store);
     node.querySelector("strong").textContent = item.name;
-    node.querySelector(".item-main span").textContent = item.quantity;
-    node.querySelector(".item-meta").textContent = `${item.store} · added by ${item.addedBy}`;
+    node.querySelector(".quantity-badge").textContent = item.quantity;
+    node.querySelector(".item-subtitle").textContent = `Added by ${item.addedBy}`;
+    node.querySelector(".store-pill").textContent = item.store;
+    node.querySelector(".added-by").textContent = timeAgo(item.createdAt);
     node.querySelector("button").addEventListener("click", async () => {
       await api(`/api/items/${item.id}`, { method: "DELETE" });
     });
     shoppingList.append(node);
   }
+}
+
+function updateSelectedStoreChip() {
+  const selectedStore = storeInput.value.trim().toLowerCase();
+  quickStoreButtons.forEach((button) => {
+    button.classList.toggle("is-selected", button.dataset.store.toLowerCase() === selectedStore);
+  });
+}
+
+function getStoreTone(store = "") {
+  const text = store.toLowerCase();
+  if (text.includes("pharm")) return "blue";
+  if (text.includes("bak")) return "peach";
+  if (text.includes("market")) return "green";
+  if (text.includes("super")) return "gold";
+  const tones = ["gold", "green", "blue", "peach"];
+  const total = [...store].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  return tones[total % tones.length];
+}
+
+function timeAgo(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Just added";
+  const minutes = Math.max(0, Math.round((Date.now() - date.getTime()) / 60000));
+  if (minutes < 1) return "Just added";
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} hr ago`;
+  const days = Math.round(hours / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
 }

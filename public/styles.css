@@ -1,12 +1,16 @@
 :root {
   color-scheme: light;
   --ink: #1f2933;
-  --muted: #74633f;
-  --line: #ead99f;
+  --muted: #78663e;
+  --line: #eadca9;
   --panel: #ffffff;
-  --page: #fff8d8;
-  --accent: #d59a16;
-  --accent-dark: #946509;
+  --soft-panel: #fffdf1;
+  --page: #fff7c9;
+  --accent: #d99a16;
+  --accent-dark: #835d09;
+  --leaf: #627722;
+  --rose: #c85b73;
+  --sky: #28738a;
   --danger: #b42318;
 }
 
@@ -18,7 +22,8 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--page);
+  background:
+    linear-gradient(180deg, #fffbea 0%, var(--page) 44%, #fff3b8 100%);
   color: var(--ink);
 }
 
@@ -40,6 +45,22 @@ select {
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 18px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.app-logo {
+  width: 62px;
+  height: 62px;
+  border: 2px solid #f1d27a;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(131 93 9 / 14%);
 }
 
 .eyebrow {
@@ -97,7 +118,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--panel);
-  box-shadow: 0 10px 30px rgb(148 101 9 / 10%);
+  box-shadow: 0 14px 34px rgb(131 93 9 / 10%);
 }
 
 .login-panel {
@@ -113,9 +134,37 @@ h2 {
 }
 
 .add-form {
-  grid-template-columns: 2fr 1fr 0.7fr 1fr auto;
+  grid-template-columns: minmax(220px, 2fr) minmax(190px, 1fr) minmax(96px, 0.7fr) minmax(140px, 1fr) auto;
   align-items: end;
   padding: 16px;
+}
+
+.store-field {
+  align-self: start;
+}
+
+.quick-stores {
+  grid-column: 2 / 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: -6px;
+}
+
+.store-chip {
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid #eadca9;
+  background: #fff8de;
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.store-chip:hover,
+.store-chip.is-selected {
+  background: #ffe9a6;
+  color: #5f4406;
 }
 
 .tools {
@@ -168,6 +217,8 @@ button:hover {
   position: relative;
   overflow: hidden;
   padding: 18px;
+  background:
+    linear-gradient(180deg, #fff 0%, #fffdf1 100%);
 }
 
 .list-panel::before {
@@ -238,7 +289,7 @@ button:hover {
 .shopping-list {
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 0;
 }
@@ -254,10 +305,11 @@ button:hover {
   grid-template-columns: minmax(0, 1fr) minmax(180px, auto) auto;
   align-items: center;
   gap: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid #eadca9;
   border-radius: 8px;
-  padding: 12px 12px 12px 18px;
-  background: #fffdf0;
+  padding: 14px 12px 14px 18px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgb(131 93 9 / 8%);
 }
 
 .shopping-item::before {
@@ -271,31 +323,99 @@ button:hover {
   background: var(--accent);
 }
 
+.shopping-item[data-store-tone="green"]::before {
+  background: var(--leaf);
+}
+
+.shopping-item[data-store-tone="blue"]::before {
+  background: var(--sky);
+}
+
+.shopping-item[data-store-tone="peach"]::before {
+  background: var(--rose);
+}
+
 .item-main {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.item-title-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
 .item-main strong {
-  font-size: 19px;
+  font-size: 20px;
   overflow-wrap: anywhere;
 }
 
-.item-main span {
+.quantity-badge {
+  min-width: 34px;
+  max-width: 120px;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #fff2c3;
   color: var(--muted);
+  font-size: 13px;
   font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.item-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
   color: var(--muted);
   font-size: 14px;
   overflow-wrap: anywhere;
 }
 
+.store-pill,
+.added-by {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 800;
+}
+
+.store-pill {
+  background: #eef5cf;
+  color: #4f6018;
+}
+
+.shopping-item[data-store-tone="blue"] .store-pill {
+  background: #dff4fa;
+  color: #1d6276;
+}
+
+.shopping-item[data-store-tone="peach"] .store-pill {
+  background: #ffe5dc;
+  color: #9b4458;
+}
+
+.shopping-item[data-store-tone="gold"] .store-pill {
+  background: #fff0bd;
+  color: #835d09;
+}
+
+.added-by {
+  background: #f6f1df;
+  color: #77633c;
+}
+
 .shopping-item button {
-  background: #6f7f2a;
+  background: var(--leaf);
 }
 
 .shopping-item button:hover {
@@ -305,11 +425,43 @@ button:hover {
 .empty-state {
   min-height: 150px;
   display: grid;
+  gap: 8px;
   place-items: center;
   border: 1px dashed var(--line);
   border-radius: 8px;
   color: var(--muted);
-  font-weight: 800;
+  font-weight: 700;
+  text-align: center;
+  background: #fffdf4;
+  padding: 26px 16px;
+}
+
+.empty-state strong {
+  color: var(--accent-dark);
+  font-size: 20px;
+}
+
+.empty-basket {
+  position: relative;
+  width: 58px;
+  height: 42px;
+  margin-bottom: 4px;
+  border: 5px solid var(--accent);
+  border-top: 0;
+  border-radius: 8px 8px 16px 16px;
+  background: #ffefab;
+}
+
+.empty-basket::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -22px;
+  height: 30px;
+  border: 5px solid var(--accent);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
 }
 
 .is-hidden {
@@ -329,7 +481,46 @@ button:hover {
     grid-template-columns: 1fr;
   }
 
+  .quick-stores {
+    grid-column: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+
+  .item-meta {
+    justify-content: flex-start;
+  }
+
   .shopping-item button {
     width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    width: min(100% - 20px, 1080px);
+    padding: 16px 0;
+  }
+
+  .app-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .status {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .login-panel,
+  .add-form,
+  .tools,
+  .list-panel {
+    padding: 14px;
   }
 }

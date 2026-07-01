@@ -13,9 +13,12 @@
   <body>
     <main class="app-shell">
       <section class="topbar">
-        <div>
+        <div class="brand-lockup">
+          <img class="app-logo" src="/icons/icon-192.png" alt="" />
+          <div>
           <p class="eyebrow">Shared list</p>
           <h1>Groceries</h1>
+          </div>
         </div>
         <div class="status" id="status">Connecting...</div>
       </section>
@@ -43,7 +46,7 @@
             What to buy?
             <input id="nameInput" name="name" placeholder="Milk, tomatoes, diapers..." required />
           </label>
-          <label>
+          <label class="store-field">
             Store
             <input id="storeInput" name="store" placeholder="Supermarket, pharmacy, market..." />
           </label>
@@ -56,6 +59,12 @@
             <input id="addedByInput" name="addedBy" placeholder="Me" />
           </label>
           <button type="submit">Add</button>
+          <div class="quick-stores" aria-label="Quick store choices">
+            <button type="button" class="store-chip" data-store="Supermarket">Supermarket</button>
+            <button type="button" class="store-chip" data-store="Pharmacy">Pharmacy</button>
+            <button type="button" class="store-chip" data-store="Market">Market</button>
+            <button type="button" class="store-chip" data-store="Bakery">Bakery</button>
+          </div>
         </form>
 
         <div class="tools">
@@ -79,7 +88,11 @@
             </div>
             <span id="counter">0 items</span>
           </div>
-          <div class="empty-state" id="emptyState">The list is empty for now</div>
+          <div class="empty-state" id="emptyState">
+            <span class="empty-basket" aria-hidden="true"></span>
+            <strong>All done for now</strong>
+            <span>Add the next thing whenever you remember it.</span>
+          </div>
           <div class="basket-body">
             <ul class="shopping-list" id="shoppingList"></ul>
           </div>
@@ -90,11 +103,17 @@
     <template id="itemTemplate">
       <li class="shopping-item">
         <div class="item-main">
-          <strong></strong>
-          <span></span>
+          <div class="item-title-row">
+            <strong></strong>
+            <span class="quantity-badge"></span>
+          </div>
+          <span class="item-subtitle"></span>
         </div>
-        <div class="item-meta"></div>
-        <button type="button">Bought</button>
+        <div class="item-meta">
+          <span class="store-pill"></span>
+          <span class="added-by"></span>
+        </div>
+        <button type="button" class="bought-button">Bought</button>
       </li>
     </template>
 
